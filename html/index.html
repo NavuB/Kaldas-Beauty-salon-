@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KALDAS BEAUTY | Luxury Hair Salon</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            font-family: 'Inter', sans-serif;
+            color: #f5f5f5;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* GOLD & BLACK COLOR VARIABLES */
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-dark: #B28B2C;
+            --gold-light: #F5E18A;
+            --black-bg: #000000;
+            --black-card: #0a0a0a;
+            --black-deep: #050505;
+            --gray-light: #1a1a1a;
+            --white-smoke: #f0f0f0;
+            --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 10px;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4, .logo, .nav-links a {
+            font-family: 'Playfair Display', serif;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--gold-primary);
+            border-radius: 3px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem 2rem;
+            transition: var(--transition);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(212,175,55,0.3);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold-primary);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gold-primary);
+        }
+
+        /* BUTTONS */
+        .btn-gold {
+            background: var(--gold-primary);
+            color: #000;
+            padding: 12px 32px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(212,175,55,0.3);
+        }
+        .btn-gold:hover {
+            background: var(--gold-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212,175,55,0.4);
+            color: #000;
+        }
+        .btn-outline-gold {
+            background: transparent;
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-outline-gold:hover {
+            background: var(--gold-primary);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 900px;
+        }
+        .hero-content h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.6);
+        }
+        .hero-content h1 span {
+            color: var(--gold-primary);
+            font-weight: 800;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* SECTION GENERAL */
+        section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .bg-dark-section {
+            background: var(--black-deep);
+        }
+
+        /* ABOUT */
+        .about-container {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #ccc;
+            line-height: 1.6;
+        }
+        .about-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat h3 {
+            color: var(--gold-primary);
+            font-size: 2rem;
+        }
+        .about-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s;
+        }
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+
+        /* SERVICES CARDS */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: var(--black-card);
+            padding: 2rem;
+            border-radius: 24px;
+            border-bottom: 3px solid var(--gold-primary);
+            transition: var(--transition);
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-bottom-width: 4px;
+            background: #111;
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.8rem;
+        }
+        .service-card p {
+            color: #aaa;
+            margin: 0.5rem 0;
+        }
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-top: 1rem;
+        }
+
+        /* GALLERY GRID */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgba(212,175,55,0.4);
+            transition: var(--transition);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        .gallery-item:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 25px -8px rgba(212,175,55,0.3);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-slider {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .testimonial-card {
+            background: var(--black-card);
+            padding: 2rem;
+            border-radius: 24px;
+            max-width: 350px;
+            text-align: center;
+            transition: var(--transition);
+            border-left: 3px solid var(--gold-primary);
+        }
+        .testimonial-card i {
+            font-size: 2rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin: 1rem 0;
+            color: #ddd;
+        }
+        .client-name {
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-top: 0.5rem;
+        }
+
+        /* CONTACT SECTION */
+        .contact-wrapper {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .contact-info {
+            flex: 1;
+            background: var(--black-card);
+            padding: 2rem;
+            border-radius: 28px;
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        .contact-info h3 {
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        .info-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .info-detail i {
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            width: 35px;
+        }
+        .contact-form {
+            flex: 1;
+            background: var(--black-card);
+            padding: 2rem;
+            border-radius: 28px;
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 14px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
+        }
+        .input-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #030303;
+            padding: 3rem 2rem 1.5rem;
+            border-top: 1px solid rgba(212,175,55,0.3);
+            text-align: center;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+        .social-icons a {
+            color: #ddd;
+            font-size: 1.6rem;
+            transition: var(--transition);
+        }
+        .social-icons a:hover {
+            color: var(--gold-primary);
+            transform: translateY(-4px);
+        }
+
+        /* MODAL LIGHTBOX */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .modal-img {
+            max-width: 85%;
+            max-height: 85%;
+            border: 3px solid var(--gold-primary);
+            border-radius: 16px;
+            object-fit: contain;
+        }
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 3rem;
+            color: var(--gold-primary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            h2 { font-size: 2.3rem; }
+            .hero-content h1 { font-size: 3.5rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                flex-direction: column;
+                background: #000000e6;
+                backdrop-filter: blur(20px);
+                width: 100%;
+                text-align: center;
+                gap: 1.8rem;
+                padding: 2rem 0;
+                transition: 0.4s ease;
+                border-bottom: 1px solid var(--gold-primary);
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .about-container {
+                flex-direction: column;
+            }
+            section {
+                padding: 70px 1.2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.4rem; }
+            .btn-gold, .btn-outline-gold { padding: 8px 20px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">KALDAS BEAUTY</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#services" class="nav-link">Our Services</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Unleash Your <span>Radiance</span></h1>
+            <p>Where luxury meets artistry — premium hair transformations crafted with gold standard excellence.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-gold">Explore Services</a>
+                <a href="#contact" class="btn-outline-gold">Book Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-header">
+            <h2>Our Legacy</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-text">
+                <p>KALDAS BEAUTY is more than a salon — it’s a sanctuary of self-expression. Inspired by opulent gold & timeless elegance, we sculpt hair into masterpieces. Our stylists blend avant-garde techniques with classic sophistication.</p>
+                <p>Every client receives a personalized journey: from consultation to aftercare, using premium organic products and bespoke styling. Award-winning team dedicated to making you feel extraordinary.</p>
+                <div class="about-stats">
+                    <div class="stat"><h3>10+</h3><p>Years Excellence</p></div>
+                    <div class="stat"><h3>15k+</h3><p>Happy Clients</p></div>
+                    <div class="stat"><h3>5★</h3><p>Top Rated</p></div>
+                </div>
+            </div>
+            <div class="about-img">
+                <img src="../images/photo_2026-03-25_12-51-33.jpg" alt="KALDAS BEAUTY salon interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="bg-dark-section">
+        <div class="section-header">
+            <h2>Signature Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-cut"></i></div>
+                <h3>Precision Haircut</h3>
+                <p>Tailored cut, texture enhancement & expert styling</p>
+                <div class="price">From $65</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                <h3>Luxury Color</h3>
+                <p>Balayage, highlights, full color with gloss finish</p>
+                <div class="price">From $120</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-spa"></i></div>
+                <h3>Bridal & Events</h3>
+                <p>Red-carpet updos, glam waves & trial sessions</p>
+                <div class="price">From $180</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+                <h3>Keratin Smoothing</h3>
+                <p>Frizz-free, silky straight & repair treatment</p>
+                <div class="price">From $250</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery">
+        <div class="section-header">
+            <h2>Our Artistry</h2>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery images from unsplash high-quality hair artistry -->
+            <div class="gallery-item"><img src="../images/photo_2026-03-25_13-10-02.jpg" alt="Haircut style"></div>
+            <div class="gallery-item"><img src="../images/photo_2026-03-25_13-10-11.jpg" alt="Hair color transformation"></div>
+            <div class="gallery-item"><img src="../images/photo_2026-03-25_13-10-17.jpg" alt="Blowout glamour"></div>
+            <div class="gallery-item"><img src="../images/photo_2026-03-25_13-10-23.jpg" alt="Elegant updo"></div>
+            <div class="gallery-item"><img src="../images/photo_2026-03-25_12-51-33.jpg" alt="Wedding hairstyle"></div>
+            <div class="gallery-item"><img src="../images/photo_2026-03-25_13-10-02.jpg" alt="Modern haircut"></div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION (other very necessary) -->
+    <section id="testimonials" class="bg-dark-section">
+        <div class="section-header">
+            <h2>Golden Words</h2>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonial-card">
+                <i class="fas fa-star-of-life"></i>
+                <p>"Absolutely stunning! The team at KALDAS made my vision come true. The gold accents, the vibe, and the color work were perfection. Best salon experience ever."</p>
+                <div class="client-name">— Sophia M.</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-crown"></i>
+                <p>"Incredible service and luxurious atmosphere. My balayage looks like melted gold! I’ve never felt more confident. 10/10 recommend."</p>
+                <div class="client-name">— Olivia R.</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-gem"></i>
+                <p>"From the moment I walked in, I felt like royalty. Attention to detail, professional consultation and breathtaking results. KALDAS is unmatched."</p>
+                <div class="client-name">— Isabella L.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-header">
+            <h2>Reserve Your Moment</h2>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Visit Us</h3>
+                <div class="info-detail"><i class="fas fa-location-dot"></i><span>456 Gold Avenue, Beverly Hills, CA 90210</span></div>
+                <div class="info-detail"><i class="fas fa-phone-alt"></i><span>+1 (310) 555- GOLD</span></div>
+                <div class="info-detail"><i class="fas fa-envelope"></i><span>hello@kaldasbeauty.com</span></div>
+                <div class="info-detail"><i class="fas fa-clock"></i><span>Mon - Sat: 9:00 AM – 8:00 PM | Sun: Closed</span></div>
+                <div style="margin-top: 2rem;"><i class="fas fa-gem" style="color: var(--gold-primary);"></i> Walk-ins welcome, priority for bookings.</div>
+            </div>
+            <div class="contact-form">
+                <h3>Book a Consultation</h3>
+                <form id="contactForm">
+                    <div class="input-group"><input type="text" id="name" placeholder="Your Name" required></div>
+                    <div class="input-group"><input type="email" id="email" placeholder="Email Address" required></div>
+                    <div class="input-group"><input type="tel" id="phone" placeholder="Phone Number"></div>
+                    <div class="input-group"><textarea id="message" placeholder="Tell us about your hair dreams..."></textarea></div>
+                    <button type="submit" class="btn-gold" style="width:100%;">Send Message <i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="logo" style="font-size: 1.6rem; margin-bottom: 1rem;">KALDAS BEAUTY</div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p style="color:#aaa; font-size: 0.8rem;">© 2025 KALDAS BEAUTY — Where elegance meets gold. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- LIGHTBOX MODAL -->
+<div id="imageModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-img" id="modalImage" src="" alt="Enlarged view">
+</div>
+
+<script>
+    // MOBILE HAMBURGER MENU
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    const navLinkItems = document.querySelectorAll('.nav-link');
+
+    function closeMenu() {
+        navLinks.classList.remove('active');
+    }
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    navLinkItems.forEach(link => {
+        link.addEventListener('click', (e) => {
+            closeMenu();
+            // Active class update
+            navLinkItems.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    // SMOOTH SCROLL & OFFSET (for fixed header)
+    document.querySelectorAll('.nav-link, .hero-buttons .btn-gold, .hero-buttons .btn-outline-gold').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const offset = 80;
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    // GALLERY MODAL (lightbox)
+    const galleryImages = document.querySelectorAll('.gallery-item img');
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeModalBtn = document.querySelector('.close-modal');
+
+    galleryImages.forEach(img => {
+        img.addEventListener('click', (e) => {
+            e.stopPropagation();
+            modal.style.display = 'flex';
+            modalImg.src = img.src;
+        });
+    });
+    function closeModalFunc() {
+        modal.style.display = 'none';
+        modalImg.src = '';
+    }
+    closeModalBtn.addEventListener('click', closeModalFunc);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModalFunc();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') closeModalFunc();
+    });
+
+    // CONTACT FORM ALERT (demo)
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        if(name.trim() === "") {
+            alert("Please enter your name.");
+            return;
+        }
+        alert(`✨ Thank you ${name}, your golden request has been sent! We’ll contact you within 24h.`);
+        contactForm.reset();
+    });
+
+    // ACTIVE NAVIGATION ON SCROLL
+    const sections = document.querySelectorAll('section[id]');
+    function updateActiveNav() {
+        let scrollPos = window.scrollY + 100;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                const currentId = section.getAttribute('id');
+                navLinkItems.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }
+    window.addEventListener('scroll', updateActiveNav);
+    updateActiveNav();
+
+    // GLOWING GOLD SCROLL REVEAL (just for elegance)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0px)';
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.service-card, .testimonial-card, .gallery-item, .about-container > *').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(25px)';
+        el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+        observer.observe(el);
+    });
+    document.querySelectorAll('.service-card, .testimonial-card, .gallery-item, .about-container > *').forEach(el => {
+        if(el.getBoundingClientRect().top < window.innerHeight) {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        }
+    });
+</script>
+</body>
+</html>
